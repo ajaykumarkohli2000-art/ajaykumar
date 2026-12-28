@@ -1,0 +1,5 @@
+const menu=document.querySelector('.menu-btn'),nav=document.querySelector('.nav');
+if(menu&&nav){menu.addEventListener('click',()=>{const on=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'Close':'Menu';});}
+const dlg=document.querySelector('#lightbox'), full=document.querySelector('#lightbox-img'), title=document.querySelector('#lightbox-caption'), original=document.querySelector('#lightbox-original');
+if(dlg&&full){document.querySelectorAll('a.proof-image').forEach(link=>link.addEventListener('click',e=>{if(typeof dlg.showModal!=='function')return;e.preventDefault();full.src=link.href;full.alt=link.querySelector('img')?.alt||'Project screenshot';title.textContent=full.alt;original.href=link.href;dlg.showModal();}));document.querySelector('#lightbox-close').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});dlg.addEventListener('close',()=>{full.removeAttribute('src');});}
+document.querySelectorAll('video').forEach(video=>video.addEventListener('play',()=>{document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()});}));
